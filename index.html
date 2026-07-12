@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>@iFlexxAura</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+    :root { 
+        --neon-blue: #00d4ff; 
+        --glass-bg: rgba(0, 15, 35, 0.85); 
+        --inner-box: rgba(0, 5, 15, 0.9);
+        --btn-bg: rgba(255, 255, 255, 0.1);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+    
+    body { 
+        background: #000; 
+        overflow: hidden; 
+        height: 100vh; width: 100vw;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Background Game Layer */
+    #bgGame {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        border: none;
+        z-index: 1;
+    }
+
+    /* Floating Mini Icon */
+    #miniContainer { 
+        width: 65px; height: 65px; 
+        cursor: pointer; 
+        position: fixed; 
+        top: 80%; right: 20px; 
+        z-index: 10000;
+        touch-action: none;
+    }
+    #miniBtn { 
+        width: 100%; height: 100%; border-radius: 50%; 
+        border: 2px solid var(--neon-blue); 
+        background: radial-gradient(circle, var(--neon-blue) 0%, #001a33 100%); 
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+        display: flex; align-items: center; justify-content: center;
+        animation: floatAnim 3s infinite ease-in-out;
+    }
+    #miniBtn::after { content: '✦'; font-size: 26px; color: #fff; text-shadow: 0 0 8px #fff; }
+    
+    @keyframes floatAnim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    /* Main Modal Panel */
+    #mainModal { 
+        width: 240px; 
+        background: var(--glass-bg); 
+        border: 2px solid var(--neon-blue); 
+        border-radius: 40px; 
+        display: none; 
+        flex-direction: column; 
+        padding: 22px; 
+        position: fixed;
+        top: 30%; left: 50px; /* Initial fixed position for dragging */
+        box-shadow: 0 0 40px rgba(0, 180, 255, 0.3), inset 0 0 15px rgba(0, 180, 255, 0.1);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        z-index: 10001;
+        touch-action: none;
+    }
+
+    .shining-sweep {
+        position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+        background: linear-gradient(45deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+        animation: scanSweep 3.5s infinite linear;
+        pointer-events: none; z-index: 2;
+    }
+    @keyframes scanSweep { 0% { transform: translate(-20%, 20%); } 100% { transform: translate(20%, -20%); } }
+
+    .header { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 15px; z-index: 5; cursor: move; }
+    .header .star { color: var(--neon-blue); font-size: 16px; text-shadow: 0 0 10px var(--neon-blue); }
+    .header .title { color: #fff; font-size: 14px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+
+    .display-box {
+        background: var(--inner-box);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        border-radius: 28px;
+        min-height: 115px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 18px;
+        position: relative;
+        z-index: 5;
+        padding: 10px;
+    }
+
+    /* Content Editable Result */
+    .result-main { 
+        font-size: 32px; font-weight: 900; 
+        background: linear-gradient(180deg, #00d4ff 20%, #ffffff 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent; 
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        letter-spacing: 1px; text-transform: uppercase; text-align: center;
+        outline: none;
+    }
+
+    .result-sub { font-size: 10px; color: #00EAFF; opacity: 0.9; font-weight: 800; margin-top: 5px; letter-spacing: 1px; text-align: center; text-transform: uppercase; }
+
+    [contenteditable="true"] { 
+        cursor: text; 
+        user-select: text;
+        -webkit-user-select: text;
+    }
+
+    .btn-row { width: 100%; display: flex; gap: 8px; justify-content: center; z-index: 5; }
+    .btn-action { 
+        flex: 1; padding: 12px 0; border-radius: 35px; background: var(--btn-bg); 
+        color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.25); 
+        font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 10px; 
+        cursor: pointer; text-transform: uppercase; transition: 0.3s;
+    }
+    .btn-action:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.2); }
+
+    .spinner {
+        width: 35px; height: 35px; border: 4px solid rgba(0, 212, 255, 0.1);
+        border-top-color: var(--neon-blue); border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<iframe id="bgGame" src="https://yarrwinofficial.store/#/register?invitationCode=6967412258192"></iframe>
+
+<div id="miniContainer">
+    <div id="miniBtn" onclick="toggleM()"></div>
+</div>
+
+<div id="mainModal">
+    <div class="shining-sweep"></div>
+
+    <div class="header" id="dragHeader">
+        <span class="star">✦</span>
+        <span id="headerTitle" class="title" contenteditable="true">PERIOD: 0000</span>
+    </div>
+
+    <div class="display-box">
+        <div id="ui-content" style="text-align: center; z-index: 5; width: 100%;">
+            <div class="result-main" contenteditable="true">READY</div>
+            <div class="result-sub">SAFE PREDICTION</div>
+        </div>
+    </div>
+
+    <div class="btn-row" id="footerButtons">
+        <button class="btn-action" id="mainBtn" onclick="doFetch()">GET RESULT</button>
+        <button class="btn-action" onclick="toggleM()">HIDE</button>
+    </div>
+</div>
+
+<script>
+    let isAnimating = false;
+    let isMoving = false;
+
+    // Show/Hide Panel
+    function toggleM() {
+        if(isMoving) return;
+        const modal = document.getElementById('mainModal');
+        const mini = document.getElementById('miniContainer');
+        if (modal.style.display === 'none' || modal.style.display === '') {
+            modal.style.display = 'flex';
+            mini.style.display = 'none';
+        } else {
+            modal.style.display = 'none';
+            mini.style.display = 'block';
+        }
+    }
+
+    // Advanced Dragging Logic (Fixed for Mobile & PC)
+    function makeDraggable(el, handle) {
+        let offsetX = 0, offsetY = 0, startX = 0, startY = 0;
+
+        handle.addEventListener('mousedown', startDrag);
+        handle.addEventListener('touchstart', startDrag, { passive: false });
+
+        function startDrag(e) {
+            if (e.target.hasAttribute('contenteditable')) return;
+            isMoving = false;
+            const clientX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+            const clientY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+
+            startX = clientX;
+            startY = clientY;
+            offsetX = clientX - el.offsetLeft;
+            offsetY = clientY - el.offsetTop;
+
+            document.addEventListener('mousemove', moveDrag);
+            document.addEventListener('touchmove', moveDrag, { passive: false });
+            document.addEventListener('mouseup', endDrag);
+            document.addEventListener('touchend', endDrag);
+        }
+
+        function moveDrag(e) {
+            const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+            const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+
+            // Check if user is actually moving or just tapping
+            if (Math.abs(clientX - startX) > 5 || Math.abs(clientY - startY) > 5) {
+                isMoving = true;
+            }
+
+            if (isMoving) {
+                e.preventDefault();
+                el.style.left = (clientX - offsetX) + 'px';
+                el.style.top = (clientY - offsetY) + 'px';
+                el.style.margin = "0";
+            }
+        }
+
+        function endDrag() {
+            document.removeEventListener('mousemove', moveDrag);
+            document.removeEventListener('touchmove', moveDrag);
+            // Small delay to ensure toggleM doesn't fire immediately after drag
+            setTimeout(() => { isMoving = false; }, 50);
+        }
+    }
+
+    // Apply Dragging to both Modal and Icon
+    makeDraggable(document.getElementById("mainModal"), document.getElementById("dragHeader"));
+    makeDraggable(document.getElementById("miniContainer"), document.getElementById("miniBtn"));
+
+    // Function to mimic original fetch animation
+    function doFetch() {
+       if(isAnimating) return; 
+       isAnimating = true; 
+       const ui = document.getElementById('ui-content');
+       const btn = document.getElementById('mainBtn');
+       
+       ui.innerHTML = `<div class="spinner"></div>`;
+       btn.innerText = "WAITING...";
+
+       setTimeout(function(){ 
+           const sizes = ['BIG', 'SMALL']; 
+           const rSize = sizes[Math.floor(Math.random() * sizes.length)];
+           const rNum = (rSize === 'SMALL') ? Math.floor(Math.random() * 5) : (Math.floor(Math.random() * 5) + 5);
+           const res = rSize + ' ' + rNum; 
+           
+           ui.innerHTML = `<div class="result-main" contenteditable="true">${res}</div><div class="result-sub">SAFE PREDICTION</div>`;
+           btn.innerText = "NEXT RESULT";
+           isAnimating = false; 
+           if(typeof TeamBridge !== 'undefined') TeamBridge.speak(res); 
+       }, 2000); 
+    }
+</script>
+</body>
+</html>
